@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "PedidoAvro",
+  "namespace": "com.exemplo.kafka.avro",
+  "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "produto", "type": "string"},
+    {"name": "valor", "type": "double"}
+  ]
+}

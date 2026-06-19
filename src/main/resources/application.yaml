@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: kafka-demo
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    properties:
+      schema.registry.url: ${SCHEMA_REGISTRY_URL:http://localhost:8081}
+      specific.avro.reader: true
+    consumer:
+      group-id: meu-grupo-pedidos-v2 # Mudamos o grupo para forçar o Kafka a reler do início
+      auto-offset-reset: earliest
+      # O ErrorHandlingDeserializer impede que o Spring ignore falhas de conversão do Avro
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        # Aponta os deserializadores reais que rodam por dentro do tratador de erros
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+app:
+  topic: "topico-pedidos-avro"
